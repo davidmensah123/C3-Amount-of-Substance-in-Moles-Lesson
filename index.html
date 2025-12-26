@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>amount of substance in equations | comprehensive interactive lab</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        html { scroll-behavior: smooth; }
+        /* font stack prioritizing calibri with increased base size */
+        body { 
+            font-family: 'Calibri', 'Candara', 'Segoe', 'Segoe UI', 'Optima', Arial, sans-serif; 
+            background-color: #f8fafc; 
+            color: #1e293b; 
+            line-height: 1.7; 
+            font-size: 1.15rem; 
+        }
+        
+        p, li {
+            font-size: 1.15rem; 
+            color: #334155;
+        }
+        
+        /* scientific notation - technical casing preserved */
+        .chem { font-family: 'Fira Code', monospace; font-weight: 500; color: #0f172a; }
+        .chem sub { font-size: 0.7em; vertical-align: sub; }
+        
+        .math-frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: 0.95rem; margin: 0 0.2rem; }
+        .math-frac .top { border-bottom: 1.5px solid currentColor; padding: 0 0.2rem; font-style: italic; }
+        .math-frac .bottom { padding: 0 0.2rem; font-style: italic; }
+
+        .glass-card { background: white; border: 1px solid #e2e8f0; border-radius: 1.5rem; padding: 2.5rem; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05); transition: transform 0.2s; height: 100%; }
+        .glass-card:hover { transform: translateY(-4px); }
+        
+        code.formula-box { 
+            font-family: 'Fira Code', monospace; 
+            display: block; 
+            background: #002147; 
+            color: #f3f0df; 
+            padding: 1.5rem; 
+            border-radius: 1rem; 
+            font-size: 1.2rem; 
+            margin-bottom: 1rem; 
+            border-left: 8px solid #11caa0; 
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.3);
+            white-space: nowrap;
+            overflow-x: visible; 
+        }
+        
+        input.lab-input { width: 7rem; text-align: center; border-bottom: 2px solid #002147; background: transparent; font-weight: 700; color: #11caa0; outline: none; transition: all 0.2s; font-size: 1.3rem; }
+        input.lab-input:focus { border-color: #11caa0; border-bottom-width: 4px; }
+
+        .btn-action { background: #002147; color: white; padding: 1rem 2.5rem; border-radius: 1rem; font-weight: 700; text-transform: lowercase; letter-spacing: 1px; transition: all 0.2s; cursor: pointer; font-size: 1.1rem; }
+        .btn-action:hover { background: #11caa0; color: #002147; transform: translateY(-2px); box-shadow: 0 10px 15px -3px rgba(17, 202, 160, 0.2); }
+        
+        section { scroll-margin-top: 80px; }
+        .sticky-nav { position: sticky; top: 0; z-index: 1000; background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); border-bottom: 1px solid #e2e8f0; }
+
+        h1, h2, h3, h4 { 
+            font-family: 'Calibri', 'Candara', 'Segoe', 'Segoe UI', 'Optima', Arial, sans-serif !important; 
+            text-transform: lowercase;
+        }
+
+        .ar-data {
+            font-size: 0.95rem;
+            color: #64748b;
+            font-style: italic;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        /* Specific sizing for the Method 2 display to ensure it fits the box */
+        .method-display {
+            font-size: 0.9rem !important;
+            padding: 1rem !important;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="p-0">
+
+    <!-- navigation -->
+    <nav class="sticky-nav">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-blue-900 p-2 rounded-lg">
+                    <i class="fa-solid fa-flask text-white text-xl"></i>
+                </div>
+                <h1 class="text-xl font-bold text-slate-900 tracking-tight">Amount of Substance in Equations</h1>
+            </div>
+            <div class="flex gap-6 text-[11px] font-bold lowercase tracking-widest text-slate-500">
+                <a href="#theory" class="hover:text-blue-600">theory</a>
+                <a href="#tutorials" class="hover:text-blue-600">tutorials</a>
+                <a href="#discovery" class="hover:text-blue-600">discovery</a>
+                <a href="#practice" class="hover:text-blue-600">progress check</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto space-y-32 p-6 md:p-12 pb-32">
+        
+        <!-- 1. theory -->
+        <section id="theory" class="space-y-12">
+            <h2 class="text-4xl font-black text-slate-900 border-l-8 border-blue-900 pl-8 tracking-tight">1. theoretical foundation</h2>
+            <div class="grid md:grid-cols-2 gap-8 items-stretch">
+                <div class="glass-card border-l-8 border-blue-600">
+                    <h3 class="text-xl font-bold text-blue-700 mb-6">method 1: molar path</h3>
+                    <ul class="space-y-4 text-slate-600 list-none p-0">
+                        <li>1. balance the chemical equation.</li>
+                        <li>2. calculate moles (n): 
+                            <div class="my-4 p-4 bg-slate-50 rounded-2xl border border-slate-200 flex items-center justify-center font-mono">
+                                n = <span class="math-frac"><span class="top">mass (m)</span><span class="bottom">molar mass (M<sub>r</sub>)</span></span>
+                            </div>
+                        </li>
+                        <li>3. apply the <strong>stoichiometric ratio</strong>.</li>
+                        <li>4. mass = <span class="chem font-bold text-blue-600">n &times; M<sub>r</sub></span></li>
+                    </ul>
+                </div>
+                <div class="glass-card border-l-8 border-indigo-600">
+                    <h3 class="text-xl font-bold text-indigo-700 mb-6">method 2: mass proportions</h3>
+                    <p class="mb-6 italic">relating experimental results directly to theoretical coefficients.</p>
+                    <code class="formula-box text-center !bg-indigo-950 method-display">
+                        <span class="math-frac"><span class="top">exp. mass</span><span class="bottom">target mass</span></span> = <span class="math-frac"><span class="top">theo. coeff &times; M<sub>r</sub></span><span class="bottom">target coeff &times; M<sub>r</sub></span></span>
+                    </code>
+                    <p class="text-sm text-slate-500 mt-4 leading-relaxed">this direct ratio allows calculation without converting to moles first by comparing known stoichiometric weights.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. tutorials -->
+        <section id="tutorials" class="space-y-12">
+            <h2 class="text-4xl font-black text-slate-900 border-l-8 border-blue-900 pl-8 tracking-tight">2. calculating mass and moles from equations</h2>
+            <div class="space-y-8">
+                <div class="glass-card bg-slate-900 text-white relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-8 opacity-10"><i class="fa-solid fa-fire text-9xl"></i></div>
+                    <h3 class="text-[#11caa0] font-bold mb-4 text-sm tracking-widest underline">combustion analysis</h3>
+                    <p class="text-xl font-medium mb-8">"calculate the mass of oxygen needed to completely combust 50g of <span class="chem text-white">CH<sub>4</sub></span>."</p>
+                    <code class="formula-box !bg-white/5 border-white/20 !text-white text-center">CH<sub>4</sub> + 2O<sub>2</sub> → CO<sub>2</sub> + 2H<sub>2</sub>O</code>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-[12px] font-black tracking-widest text-[#11caa0]">
+                        <div class="p-5 bg-white/5 rounded-2xl border border-white/10 text-center">n = 50 / 16 = 3.125 mol</div>
+                        <div class="p-5 bg-white/5 rounded-2xl border border-white/10 text-center">ratio 1:2 = 6.25 mol <span class="chem text-white">O<sub>2</sub></span></div>
+                        <div class="p-5 bg-white/10 rounded-2xl border border-[#11caa0] text-center text-base">mass = 6.25 &times; 32 = 200g</div>
+                    </div>
+                </div>
+
+                <div class="glass-card border border-slate-200">
+                    <h3 class="text-blue-600 font-bold mb-4 text-xs tracking-widest">case study: aluminum chloride</h3>
+                    <p class="text-slate-500 mb-6 italic">"how much aluminum chloride is produced when 10g of aluminum oxide reacts with excess HCl?"</p>
+                    <code class="formula-box !bg-slate-100 !text-blue-900 !border-l-blue-600 shadow-none">Al<sub>2</sub>O<sub>3</sub> + 6HCl → 2AlCl<sub>3</sub> + 3H<sub>2</sub>O</code>
+                    <p class="font-medium text-slate-700">analytical logic: n(<span class="chem">Al<sub>2</sub>O<sub>3</sub></span>) = 10 / 102 = 0.098 mol. ratio 1:2 implies 0.196 mol of product. final mass = <span class="text-blue-600 font-bold underline">26.2g</span>.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. discovery lab -->
+        <section id="discovery" class="space-y-16">
+            <div class="text-center space-y-4">
+                <h2 class="text-4xl font-black text-slate-900 tracking-tight">3. balancing equations and deducing chemical formulas using moles</h2>
+                <p class="text-slate-600">active task: deduce coefficients and formulas from experimental data.</p>
+            </div>
+
+            <!-- task a -->
+            <div class="glass-card border-t-8 border-amber-500 flex flex-col md:flex-row gap-12">
+                <div class="flex-1 space-y-6">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-amber-100 text-amber-700 px-3 py-1 rounded-lg text-[11px] font-black uppercase tracking-widest">task a</span>
+                        <h4 class="text-xl font-bold">magnesium oxidation balancing</h4>
+                    </div>
+                    <p class="italic text-slate-600">"experiment: 2.4g of Mg (Ar=24) reacts with 1.6g of O<sub>2</sub> (Mr=32) to form white MgO powder."</p>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-slate-50 p-4 rounded-2xl text-center border border-slate-100">
+                            <p class="text-[10px] font-bold text-slate-400 uppercase mb-1">moles n(Mg)</p>
+                            <input type="number" step="0.01" id="ta-n1" class="lab-input" placeholder="mol">
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-2xl text-center border border-slate-100">
+                            <p class="text-[10px] font-bold text-slate-400 uppercase mb-1">moles n(O<sub>2</sub>)</p>
+                            <input type="number" step="0.01" id="ta-n2" class="lab-input" placeholder="mol">
+                        </div>
+                    </div>
+                </div>
+                <div class="flex-1 bg-slate-950 p-8 rounded-[2.5rem] text-white text-center shadow-2xl flex flex-col justify-center border-4 border-slate-800">
+                    <p class="text-[11px] font-black text-slate-500 mb-8 tracking-[0.2em]">deduce balancing coefficients</p>
+                    <div class="flex items-center justify-center gap-2 text-2xl font-bold mb-10">
+                        <input type="number" id="ta-c1" class="lab-input !text-amber-400 !border-slate-700" placeholder="?"> <span class="text-sm">Mg +</span>
+                        <input type="number" id="ta-c2" class="lab-input !text-amber-400 !border-slate-700" placeholder="?"> <span class="text-sm">O<sub>2</sub> →</span>
+                        <input type="number" id="ta-c3" class="lab-input !text-amber-400 !border-slate-700" placeholder="?"> <span class="text-sm">MgO</span>
+                    </div>
+                    <button onclick="checkTaskA()" class="btn-action !text-[11px] !bg-amber-500 !text-blue-900 hover:!bg-[#11caa0]">verify discovery</button>
+                    <p id="ta-feedback" class="mt-6 text-[11px] font-bold tracking-widest"></p>
+                </div>
+            </div>
+
+            <!-- task b -->
+            <div class="glass-card border-t-8 border-blue-600 flex flex-col md:flex-row gap-12 items-center">
+                <div class="flex-1 space-y-6">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-lg text-[11px] font-black uppercase tracking-widest">task b</span>
+                        <h4 class="text-xl font-bold">empirical formula of copper sulfide</h4>
+                    </div>
+                    <p class="italic text-slate-600">"experimental: 6.35g of copper (Ar=63.5) reacts with 3.21g of sulfur (Ar=32.1)."</p>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-slate-50 p-4 rounded-2xl text-center border border-slate-100">
+                            <p class="text-[10px] font-bold text-slate-400 uppercase mb-1">moles n(Cu)</p>
+                            <input type="number" step="0.01" id="tb-n1" class="lab-input" placeholder="mol">
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-2xl text-center border border-slate-100">
+                            <p class="text-[10px] font-bold text-slate-400 uppercase mb-1">moles n(S)</p>
+                            <input type="number" step="0.01" id="tb-n2" class="lab-input" placeholder="mol">
+                        </div>
+                    </div>
+                </div>
+                <div class="flex-1 bg-blue-600 p-12 rounded-[3rem] text-white text-center shadow-2xl">
+                    <div class="text-6xl chem mb-12 flex justify-center items-baseline">Cu<sub id="tb-s1-disp">x</sub>S<sub id="tb-s2-disp">y</sub></div>
+                    <div class="flex justify-center gap-8 mb-10">
+                        <div class="flex flex-col items-center">
+                            <input type="number" id="tb-s1" class="lab-input !text-white !border-blue-400 text-3xl" placeholder="x" oninput="document.getElementById('tb-s1-disp').innerText = this.value || 'x'">
+                            <span class="text-[10px] font-black opacity-60 mt-2">subscript x</span>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <input type="number" id="tb-s2" class="lab-input !text-white !border-blue-400 text-3xl" placeholder="y" oninput="document.getElementById('tb-s2-disp').innerText = this.value || 'y'">
+                            <span class="text-[10px] font-black opacity-60 mt-2">subscript y</span>
+                        </div>
+                    </div>
+                    <button onclick="checkTaskB()" class="bg-blue-950 text-[#11caa0] px-10 py-4 rounded-2xl font-black text-xs uppercase tracking-widest hover:scale-105 transition-all">submit formula</button>
+                    <p id="tb-feedback" class="mt-6 text-[11px] font-bold tracking-widest"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. progress check -->
+        <section id="practice" class="space-y-12 pb-24">
+            <h2 class="text-4xl font-black text-slate-900 border-l-8 border-emerald-600 pl-8 tracking-tight">4. progress check</h2>
+            <div class="space-y-6">
+                <div class="glass-card border border-emerald-100">
+                    <div class="flex flex-col md:flex-row items-center gap-12">
+                        <div class="flex-1 space-y-4 w-full">
+                            <div class="flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs font-bold shadow-lg">1</span> 
+                                <p class="font-bold text-slate-700 text-[11px] tracking-widest">iron reduction</p>
+                            </div>
+                            <p class="italic">"calculate the mass of iron (Fe) produced from the reduction of 400g of iron oxide."</p>
+                            <span class="ar-data">atomic masses: Fe = 56, O = 16, C = 12</span>
+                            <code class="formula-box !mb-0 !bg-emerald-50 !text-emerald-950 border-emerald-200 shadow-none">Fe<sub>2</sub>O<sub>3</sub> + 3CO → 2Fe + 3CO<sub>2</sub></code>
+                        </div>
+                        <div class="flex items-center gap-6 shrink-0">
+                            <div class="relative">
+                                <input type="number" id="p1-in" class="lab-input text-4xl w-44" placeholder="0.0">
+                                <span class="absolute -right-4 bottom-2 text-xs font-bold text-slate-400">grams</span>
+                            </div>
+                            <button onclick="checkPrac('p1-in', 280)" class="btn-action text-xs">verify</button>
+                            <div id="f-p1-in" class="w-32 text-center font-bold text-xl"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card border border-emerald-100">
+                    <div class="flex flex-col md:flex-row items-center gap-12">
+                        <div class="flex-1 space-y-4 w-full">
+                            <div class="flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs font-bold shadow-lg">2</span> 
+                                <p class="font-bold text-slate-700 text-[11px] tracking-widest">calcium oxide synthesis</p>
+                            </div>
+                            <p class="italic">"calculate the mass of Calcium oxide (CaO) produced from 200g of Calcium reacting with excess oxygen."</p>
+                            <span class="ar-data">atomic masses: Ca = 40, O = 16</span>
+                            <code class="formula-box !mb-0 !bg-emerald-50 !text-emerald-950 border-emerald-200 shadow-none">2Ca + O<sub>2</sub> → 2CaO</code>
+                        </div>
+                        <div class="flex items-center gap-6 shrink-0">
+                            <div class="relative">
+                                <input type="number" id="p2-in" class="lab-input text-4xl w-44" placeholder="0.0">
+                                <span class="absolute -right-4 bottom-2 text-xs font-bold text-slate-400">grams</span>
+                            </div>
+                            <button onclick="checkPrac('p2-in', 280)" class="btn-action text-xs">verify</button>
+                            <div id="f-p2-in" class="w-32 text-center font-bold text-xl"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card border border-emerald-100">
+                    <div class="flex flex-col md:flex-row items-center gap-12">
+                        <div class="flex-1 space-y-4 w-full">
+                            <div class="flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs font-bold shadow-lg">3</span> 
+                                <p class="font-bold text-slate-700 text-[11px] tracking-widest">methane combustion</p>
+                            </div>
+                            <p class="italic">"calculate the mass of oxygen (O<sub>2</sub>) needed to completely combust 50g of CH<sub>4</sub>."</p>
+                            <span class="ar-data">atomic masses: C = 12, H = 1, O = 16</span>
+                            <code class="formula-box !mb-0 !bg-emerald-50 !text-emerald-950 border-emerald-200 shadow-none">CH<sub>4</sub> + 2O<sub>2</sub> → CO<sub>2</sub> + 2H<sub>2</sub>O</code>
+                        </div>
+                        <div class="flex items-center gap-6 shrink-0">
+                            <div class="relative">
+                                <input type="number" id="p3-in" class="lab-input text-4xl w-44" placeholder="0.0">
+                                <span class="absolute -right-4 bottom-2 text-xs font-bold text-slate-400">grams</span>
+                            </div>
+                            <button onclick="checkPrac('p3-in', 200)" class="btn-action text-xs">verify</button>
+                            <div id="f-p3-in" class="w-32 text-center font-bold text-xl"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card border border-emerald-100">
+                    <div class="flex flex-col md:flex-row items-center gap-12">
+                        <div class="flex-1 space-y-4 w-full">
+                            <div class="flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs font-bold shadow-lg">4</span> 
+                                <p class="font-bold text-slate-700 text-[11px] tracking-widest">aluminum chloride synthesis</p>
+                            </div>
+                            <p class="italic">"how much aluminum chloride (AlCl<sub>3</sub>) is produced when 10g of aluminum oxide reacts with excess HCl?"</p>
+                            <span class="ar-data">atomic masses: Al = 27, O = 16, H = 1, Cl = 35.5</span>
+                            <code class="formula-box !mb-0 !bg-emerald-50 !text-emerald-950 border-emerald-200 shadow-none">Al<sub>2</sub>O<sub>3</sub> + 6HCl → 2AlCl<sub>3</sub> + 3H<sub>2</sub>O</code>
+                        </div>
+                        <div class="flex items-center gap-6 shrink-0">
+                            <div class="relative">
+                                <input type="number" id="p4-in" class="lab-input text-4xl w-44" placeholder="0.0">
+                                <span class="absolute -right-4 bottom-2 text-xs font-bold text-slate-400">grams</span>
+                            </div>
+                            <button onclick="checkPrac('p4-in', 26.2)" class="btn-action text-xs">verify</button>
+                            <div id="f-p4-in" class="w-32 text-center font-bold text-xl"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center py-12 text-[10px] font-black uppercase tracking-[0.5em] text-slate-300 border-t border-slate-200">
+        &copy; 2025 interactive stoichiometry series &bull; experimental chemistry logic
+    </footer>
+
+    <script>
+        /* interactive logic engine */
+
+        function checkTaskA() {
+            const n1 = parseFloat(document.getElementById('ta-n1').value);
+            const n2 = parseFloat(document.getElementById('ta-n2').value);
+            const c1 = parseInt(document.getElementById('ta-c1').value);
+            const c2 = parseInt(document.getElementById('ta-c2').value);
+            const c3 = parseInt(document.getElementById('ta-c3').value);
+            const f = document.getElementById('ta-feedback');
+            
+            const molesCorrect = (n1 === 0.1 && n2 === 0.05);
+            const coeffsCorrect = (c1 === 2 && (c2 === 1 || c2 === 0) && c3 === 2);
+            
+            if (molesCorrect && coeffsCorrect) { 
+                f.innerText = "✓ discovery successful: 2:1:2 stoichiometry confirmed."; 
+                f.className = "mt-6 text-[11px] font-bold text-emerald-400"; 
+            } else { 
+                f.innerText = "✗ data mismatch. calculate n = mass/Ar for Mg (24) and O2 (32)."; 
+                f.className = "mt-6 text-[11px] font-bold text-amber-500"; 
+            }
+        }
+
+        function checkTaskB() {
+            const n1 = parseFloat(document.getElementById('tb-n1').value);
+            const n2 = parseFloat(document.getElementById('tb-n2').value);
+            const s1 = parseInt(document.getElementById('tb-s1').value);
+            const s2 = parseInt(document.getElementById('tb-s2').value);
+            const f = document.getElementById('tb-feedback');
+            
+            const molesCorrect = (n1 === 0.1 && n2 === 0.1);
+            const subscriptsCorrect = (s1 === 1 && s2 === 1);
+
+            if (molesCorrect && subscriptsCorrect) { 
+                f.innerText = "✓ empirical formula confirmed: CuS"; 
+                f.className = "mt-6 text-[11px] font-bold text-emerald-300"; 
+            } else if (!molesCorrect) {
+                f.innerText = "✗ mole calculations incorrect. hint: 6.35/63.5 and 3.21/32.1."; 
+                f.className = "mt-6 text-[11px] font-bold text-red-200"; 
+            } else { 
+                f.innerText = "✗ formula subscripts incorrect. divide moles by smallest value."; 
+                f.className = "mt-6 text-[11px] font-bold text-red-200"; 
+            }
+        }
+
+        function checkPrac(id, target) {
+            const val = parseFloat(document.getElementById(id).value);
+            const feedback = document.getElementById('f-' + id);
+            if (Math.abs(val - target) < 0.11) { 
+                feedback.innerHTML = "<span class='text-emerald-600 font-bold'>✓ correct</span>"; 
+            } else { 
+                feedback.innerHTML = "<span class='text-red-500 font-bold'>✗ discrepancy</span>"; 
+            }
+        }
+    </script>
+</body>
+</html>
